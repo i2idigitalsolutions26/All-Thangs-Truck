@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="All Thangs Truck Hauling &amp; Dumpsters LLC — junk removal and hauling across Dayton, Springfield, Columbus, and Cincinnati, Ohio. Licensed &amp; Insured. Call 937-450-2664. Mon–Fri 6 AM–6 PM, Sat 9 AM–5 PM." />
+    <link rel="icon" href="data:," />
+    <title>All Thangs Truck Hauling &amp; Dumpsters LLC — Junk Removal in Ohio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#0d0d0f;
+        --bg-2:#141416;
+        --panel:#1a1a1d;
+        --panel-2:#212124;
+        --line:#2e2e33;
+        --red:#e0231c;
+        --red-dark:#b21610;
+        --red-soft:rgba(224,35,28,.14);
+        --white:#ffffff;
+        --ink:#f4f4f5;
+        --muted:#b9b9bf;
+        --faint:#8b8b93;
+        --radius:14px;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *{ animation:none !important; transition:none !important; }
+      }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size:17px; line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      img{ max-width:100%; display:block; }
+      a{ color:var(--white); }
+      button, input, select, textarea{ font:inherit; }
+      button, [role="button"], select, summary,
+      input:not([type="checkbox"],[type="radio"]), textarea{ min-height:2.75rem; }
+      :focus-visible{ outline:3px solid var(--red); outline-offset:2px; border-radius:4px; }
+
+      .wrap{ max-width:1160px; margin:0 auto; padding:0 20px; }
+      .cond{ font-family:"Barlow Condensed", "Barlow", sans-serif; text-transform:uppercase; letter-spacing:.02em; }
+
+      /* ---------- hazard stripe motif ---------- */
+      .stripe{
+        height:10px;
+        background:repeating-linear-gradient(-45deg, var(--red) 0 18px, var(--white) 18px 36px);
+      }
+      .stripe.thin{ height:6px; }
+
+      /* ---------- top bar ---------- */
+      .topbar{
+        position:sticky; top:0; z-index:40;
+        background:rgba(13,13,15,.94); backdrop-filter:blur(8px);
+        border-bottom:1px solid var(--line);
+      }
+      .topbar-in{ display:flex; align-items:center; gap:16px; padding:10px 0; }
+      .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; min-height:44px; }
+      .brand-mark{
+        width:42px; height:42px; flex:none; border-radius:9px;
+        background:var(--red); color:#fff; display:grid; place-items:center;
+      }
+      .brand-mark svg{ width:26px; height:26px; }
+      .brand-logo{ height:56px; width:auto; background:#fff; border-radius:9px; padding:4px 8px; flex:none; }
+      @media (max-width:480px){ .brand-logo{ height:44px; } .brand-name{ font-size:1.2rem; } }
+      .brand-name{ font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.45rem; line-height:1; letter-spacing:.03em; text-transform:uppercase; color:#fff; }
+      .brand-name span{ color:var(--red); }
+      .brand-sub{ font-size:.78rem; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
+      .topnav{ margin-left:auto; display:flex; align-items:center; gap:4px; }
+      .topnav a{
+        text-decoration:none; font-weight:600; font-size:.95rem; color:var(--muted);
+        padding:10px 12px; border-radius:8px; min-height:44px; display:inline-flex; align-items:center;
+      }
+      .topnav a:hover{ color:#fff; background:var(--panel-2); }
+      .topnav a.btn{ color:#fff; }
+      .topnav a.btn:hover{ background:var(--red-dark); color:#fff; }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        background:var(--red); color:#fff; border:0; cursor:pointer; text-decoration:none;
+        font-weight:700; font-size:1rem; padding:12px 22px; border-radius:10px; min-height:48px;
+        transition:background .15s ease;
+      }
+      .btn:hover{ background:var(--red-dark); }
+      .btn.ghost{ background:transparent; border:2px solid var(--white); color:#fff; }
+      .btn.ghost:hover{ background:rgba(255,255,255,.1); }
+      .btn.small{ padding:9px 18px; min-height:44px; }
+      @media (max-width:760px){ .topnav a:not(.btn){ display:none; } }
+
+      /* ---------- hero ---------- */
+      .hero{ position:relative; border-bottom:1px solid var(--line); }
+      .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:0; }
+      .hero-copy{ padding:56px 40px 56px 0; display:flex; flex-direction:column; justify-content:center; }
+      .hero-photo{ position:relative; min-height:420px; }
+      .photo-tag{
+        position:absolute; top:12px; left:12px; z-index:3;
+        background:rgba(0,0,0,.8); color:#fff; border:1px solid rgba(255,255,255,.35);
+        font-size:.74rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+        padding:5px 10px; border-radius:5px;
+      }
+      .hero-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+      .hero-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--bg) 0%, rgba(13,13,15,0) 22%); }
+      .hero-logo{ background:#fff; }
+      .hero-logo img{ object-fit:contain; padding:28px; }
+      .hero-logo::after{ display:none; }
+      .open-pill{
+        display:inline-flex; align-items:center; gap:9px; align-self:flex-start;
+        background:var(--panel); border:1px solid var(--line); border-radius:999px;
+        padding:8px 16px; font-weight:600; font-size:.92rem; margin-bottom:22px; min-height:40px;
+      }
+      .hero-badges{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:22px; }
+      .hero-badges .open-pill{ margin-bottom:0; }
+      .badge-licensed{ display:inline-flex; align-items:center; background:var(--red); color:#fff; border-radius:999px; padding:8px 16px; font-weight:700; font-size:.92rem; margin:0; min-height:40px; letter-spacing:.06em; text-transform:uppercase; }
+      .dot{ width:10px; height:10px; border-radius:50%; background:#3ddc68; flex:none; }
+      .dot.closed{ background:var(--red); }
+      h1{
+        font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase;
+        font-size:clamp(3rem, 7.2vw, 5.2rem); line-height:.94; margin:0 0 18px; color:#fff; letter-spacing:.01em;
+      }
+      h1 .r{ color:var(--red); }
+      .hero-sub{ font-size:1.16rem; color:var(--muted); max-width:34rem; margin:0 0 28px; }
+      .hero-sub strong{ color:var(--ink); }
+      .hero-ctas{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:30px; }
+      .hero-facts{ display:flex; flex-wrap:wrap; gap:10px 26px; border-top:1px solid var(--line); padding-top:20px; }
+      .hero-facts div{ font-size:.95rem; color:var(--muted); }
+      .hero-facts b{ display:block; color:#fff; font-family:"Barlow Condensed",sans-serif; font-size:1.15rem; letter-spacing:.04em; text-transform:uppercase; }
+      @media (max-width:900px){
+        .hero-grid{ grid-template-columns:1fr; }
+        .hero-copy{ padding:40px 0 34px; }
+        .hero-photo{ min-height:300px; order:2; }
+        .hero-photo::after{ background:linear-gradient(0deg, rgba(13,13,15,0) 60%, var(--bg) 100%); }
+      }
+
+      /* ---------- $100 off offer — hero focal point ---------- */
+      .offer-banner{ background:var(--red); color:#fff; }
+      .offer-banner-in{
+        display:grid; grid-template-columns:1.35fr .85fr; gap:36px; align-items:center;
+        padding:42px 0 38px;
+      }
+      .offer-eyebrow{
+        display:inline-block; background:#fff; color:var(--red-dark); font-weight:800;
+        letter-spacing:.16em; text-transform:uppercase; font-size:.82rem;
+        padding:6px 12px; border-radius:5px; margin-bottom:16px;
+      }
+      .offer-amount{
+        margin:0; font-family:"Barlow Condensed",sans-serif; font-weight:700;
+        text-transform:uppercase; line-height:.88; letter-spacing:.01em; color:#fff;
+      }
+      .offer-amount .amount{ display:block; font-size:clamp(5.2rem, 11vw, 8.75rem); }
+      .offer-amount .off{ display:block; font-size:clamp(2.7rem, 5.6vw, 4.3rem); margin-top:6px; }
+      .offer-condition{ margin:16px 0 0; font-size:1.24rem; font-weight:600; line-height:1.35; max-width:34rem; }
+      .offer-action{ border-left:2px solid rgba(255,255,255,.45); padding-left:36px; }
+      .offer-action .call-label{
+        font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.06em;
+        font-size:1.35rem; font-weight:600; margin:0 0 12px; line-height:1.15;
+      }
+      .offer-phone{
+        display:inline-flex; align-items:center; justify-content:center; gap:10px;
+        background:#fff; color:var(--red-dark); text-decoration:none;
+        font-family:"Barlow Condensed",sans-serif; font-weight:700; letter-spacing:.02em;
+        font-size:clamp(1.9rem, 4vw, 2.6rem); line-height:1; white-space:nowrap;
+        padding:16px 22px; border-radius:12px; min-height:64px;
+      }
+      .offer-phone:hover{ background:#ffe9e8; }
+      .offer-note{ margin:12px 0 0; font-size:1rem; color:rgba(255,255,255,.92); }
+      @media (max-width:860px){
+        .offer-banner-in{ grid-template-columns:1fr; gap:24px; padding:34px 0 30px; }
+        .offer-action{ border-left:0; border-top:2px solid rgba(255,255,255,.45); padding-left:0; padding-top:22px; }
+        .offer-phone{ width:100%; }
+      }
+
+      /* ---------- owner bio ---------- */
+      .owner-bio{
+        background:var(--panel); border:1px solid var(--line); border-top:4px solid var(--red);
+        border-radius:0 0 var(--radius) var(--radius); padding:26px; margin-top:22px;
+      }
+      .owner-bio .owner-label{
+        display:inline-block; color:var(--red); font-weight:700; font-size:.82rem;
+        letter-spacing:.18em; text-transform:uppercase; margin-bottom:10px;
+      }
+      .owner-bio h3{
+        font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase;
+        font-size:1.9rem; line-height:1; margin:0 0 4px; color:#fff; letter-spacing:.02em;
+      }
+      .owner-bio .owner-title{ color:#fff; font-weight:700; font-size:1rem; margin:0 0 16px; }
+      .owner-bio p{ color:var(--muted); margin:0 0 14px; font-size:1.03rem; }
+      .owner-bio p strong{ color:var(--ink); }
+      .owner-bio .signature{
+        margin:18px 0 0; padding-top:14px; border-top:1px solid var(--line);
+        color:#fff; font-weight:700; font-size:1rem;
+      }
+      .owner-bio .signature span{ display:block; color:var(--muted); font-weight:400; font-size:.94rem; }
+
+      /* ---------- city ticker ---------- */
+      .ticker{ background:var(--red); color:#fff; overflow:hidden; }
+      .ticker-in{
+        display:flex; gap:0; white-space:nowrap; width:max-content;
+        font-family:"Barlow Condensed",sans-serif; font-weight:600; text-transform:uppercase;
+        font-size:1.15rem; letter-spacing:.12em; padding:10px 0;
+        animation:tick 30s linear infinite;
+      }
+      .ticker-in span{ padding:0 18px; }
+      @keyframes tick{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+      /* ---------- sections ---------- */
+      section{ padding:64px 0; }
+      section.alt{ background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+      .sec-head{ max-width:44rem; margin-bottom:34px; }
+      .sec-tag{
+        display:inline-block; color:var(--red); font-weight:700; font-size:.85rem;
+        letter-spacing:.18em; text-transform:uppercase; margin-bottom:10px;
+      }
+      h2{
+        font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase;
+        font-size:clamp(2rem, 4.4vw, 2.9rem); line-height:1; margin:0 0 12px; color:#fff;
+      }
+      .sec-head p{ color:var(--muted); margin:0; font-size:1.05rem; }
+
+      /* ---------- haul grid ---------- */
+      .haul-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+      .haul-card{
+        background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+        padding:24px 22px;
+      }
+      .haul-card .ic{
+        width:48px; height:48px; border-radius:10px; background:var(--red-soft);
+        display:grid; place-items:center; margin-bottom:14px; color:var(--red);
+      }
+      .haul-card .ic svg{ width:26px; height:26px; }
+      .haul-card h3{ font-family:"Barlow Condensed",sans-serif; font-size:1.35rem; text-transform:uppercase; letter-spacing:.03em; margin:0 0 6px; color:#fff; font-weight:600; }
+      .haul-card p{ margin:0; color:var(--muted); font-size:.97rem; }
+      @media (max-width:900px){ .haul-grid{ grid-template-columns:repeat(2,1fr); } }
+      @media (max-width:560px){ .haul-grid{ grid-template-columns:1fr; } }
+
+      /* ---------- tough jobs / bug cleanouts ---------- */
+      .tough{
+        background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+        padding:34px; display:grid; grid-template-columns:1.15fr .85fr; gap:30px; align-items:center;
+      }
+      .tough h2{ margin-bottom:14px; }
+      .tough h2 .r{ color:var(--red); }
+      .tough p{ color:var(--muted); margin:0 0 14px; font-size:1.05rem; }
+      .tough p strong{ color:var(--ink); }
+      .tough p:last-child{ margin-bottom:0; }
+      .tough-side{
+        background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:22px;
+      }
+      .tough-side h3{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; font-size:1.3rem; letter-spacing:.04em; margin:0 0 12px; color:#fff; font-weight:600; }
+      .tough-side ul{ margin:0 0 18px; padding-left:20px; color:var(--muted); }
+      .tough-side li{ margin-bottom:8px; }
+      .tough-side li::marker{ color:var(--red); }
+      @media (max-width:860px){ .tough{ grid-template-columns:1fr; padding:26px; } }
+
+      /* ---------- steps ---------- */
+      .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
+      .step{ border-top:4px solid var(--red); background:var(--panel); border-radius:0 0 var(--radius) var(--radius); padding:22px; }
+      .step .num{ font-family:"Barlow Condensed",sans-serif; font-size:2.6rem; font-weight:700; color:var(--red); line-height:1; }
+      .step h3{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; font-size:1.3rem; margin:8px 0 6px; color:#fff; font-weight:600; letter-spacing:.03em; }
+      .step p{ margin:0; color:var(--muted); font-size:.97rem; }
+      @media (max-width:760px){ .steps{ grid-template-columns:1fr; } }
+
+      /* ---------- bio ---------- */
+      .bio-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:36px; align-items:start; }
+      .bio-photo{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); }
+      .bio-photo img{ width:100%; height:100%; object-fit:cover; aspect-ratio:4/3.4; }
+      .bio-photo img.owner-photo{ aspect-ratio:4/4.3; object-position:50% 0; background:#fff; }
+      .bio-photo figcaption{ background:var(--panel); color:var(--muted); font-size:.88rem; padding:10px 14px; }
+      .bio-copy p{ color:var(--muted); margin:0 0 16px; font-size:1.05rem; }
+      .bio-copy p strong{ color:var(--ink); }
+      .bio-slot{
+        border:2px dashed #4a4a52; border-radius:var(--radius); padding:22px;
+        background:rgba(255,255,255,.02); margin-top:22px;
+      }
+      .bio-slot .slot-label{
+        display:inline-block; background:var(--white); color:#111; font-weight:700; font-size:.78rem;
+        letter-spacing:.14em; text-transform:uppercase; padding:4px 10px; border-radius:5px; margin-bottom:10px;
+      }
+      .bio-slot p{ margin:0; color:var(--faint); font-style:italic; font-size:1rem; }
+      .bio-points{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+      .bio-points div{ background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+      .bio-points b{ display:block; font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.05em; font-size:1.05rem; color:#fff; }
+      .bio-points span{ color:var(--muted); font-size:.92rem; }
+      @media (max-width:860px){ .bio-grid{ grid-template-columns:1fr; } .bio-points{ grid-template-columns:1fr; } }
+
+      /* ---------- gallery ---------- */
+      .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+      .gallery figure{ margin:0; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--panel); }
+      .gallery img{ width:100%; aspect-ratio:4/3; object-fit:cover; }
+      .gallery figcaption{ padding:12px 16px; font-weight:600; color:var(--ink); font-size:.98rem; }
+      .gallery figcaption span{ display:block; color:var(--muted); font-weight:400; font-size:.9rem; }
+      @media (max-width:860px){ .gallery{ grid-template-columns:1fr; } .gallery img{ aspect-ratio:16/10; } }
+
+      /* ---------- before & after ---------- */
+      .ba-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      .ba-grid figure{ margin:0; position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--panel); }
+      .ba-grid img{ width:100%; aspect-ratio:4/3; object-fit:cover; }
+      .ba-grid figcaption{ padding:12px 16px; font-weight:600; color:var(--ink); font-size:1.05rem; font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.05em; }
+      .ba-grid figcaption span{ display:block; color:var(--muted); font-weight:400; font-size:.92rem; font-family:"Barlow",sans-serif; text-transform:none; letter-spacing:0; }
+      .photo-tag.tag-after{ background:var(--red); border-color:var(--red); }
+      @media (max-width:700px){ .ba-grid{ grid-template-columns:1fr; } }
+
+      /* ---------- videos ---------- */
+      .video-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+      .video-card{ margin:0; position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--panel); }
+      .video-card video{ width:100%; height:auto; display:block; background:#000; }
+      .video-card figcaption{ padding:12px 16px; font-weight:600; color:var(--ink); font-size:1.05rem; font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.05em; }
+      .video-card figcaption span{ display:block; color:var(--muted); font-weight:400; font-size:.92rem; font-family:"Barlow",sans-serif; text-transform:none; letter-spacing:0; }
+      @media (max-width:700px){ .video-grid{ grid-template-columns:1fr; } }
+
+      /* ---------- YouTube banner ---------- */
+      .yt-banner{
+        margin-top:16px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+        padding:24px 26px; display:flex; flex-wrap:wrap; align-items:center; gap:18px 24px;
+      }
+      .yt-icon{
+        width:56px; height:56px; flex:none; border-radius:12px; background:var(--red);
+        display:grid; place-items:center; color:#fff;
+      }
+      .yt-icon svg{ width:30px; height:30px; }
+      .yt-copy{ flex:1 1 260px; min-width:0; }
+      .yt-copy h3{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; font-size:1.5rem; letter-spacing:.03em; margin:0 0 4px; color:#fff; font-weight:600; line-height:1.05; }
+      .yt-copy p{ margin:0; color:var(--muted); font-size:.98rem; }
+      .yt-copy p strong{ color:var(--ink); }
+      .btn.yt-btn{ background:#fff; color:#111; flex:none; }
+      .btn.yt-btn:hover{ background:#ffe9e8; color:var(--red-dark); }
+      .btn.yt-btn svg{ width:20px; height:20px; color:var(--red); flex:none; }
+      @media (max-width:560px){ .yt-banner{ padding:20px; } .btn.yt-btn{ width:100%; } }
+
+      /* ---------- hours & area ---------- */
+      .info-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
+      .info-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:28px; }
+      .info-card h3{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; font-size:1.6rem; margin:0 0 18px; color:#fff; font-weight:600; letter-spacing:.03em; display:flex; align-items:center; gap:10px; }
+      .info-card h3 svg{ width:24px; height:24px; color:var(--red); flex:none; }
+      .hours-table{ width:100%; border-collapse:collapse; }
+      .hours-table td{ padding:11px 0; border-bottom:1px solid var(--line); font-size:1.02rem; }
+      .hours-table tr:last-child td{ border-bottom:0; }
+      .hours-table td:last-child{ text-align:right; font-weight:700; color:#fff; }
+      .hours-table tr.today td{ color:var(--red); }
+      .hours-table tr.today td:last-child{ color:var(--red); }
+      .today-tag{ font-size:.72rem; background:var(--red); color:#fff; border-radius:4px; padding:2px 7px; margin-left:8px; letter-spacing:.08em; text-transform:uppercase; vertical-align:middle; }
+      .area-list{ list-style:none; margin:0 0 16px; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      .area-list li{
+        background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:16px;
+        font-family:"Barlow Condensed",sans-serif; font-size:1.3rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:#fff;
+        display:flex; align-items:center; gap:10px;
+      }
+      .area-list li svg{ width:20px; height:20px; color:var(--red); flex:none; }
+      .area-note{ color:var(--muted); margin:0; font-size:.98rem; }
+      @media (max-width:860px){ .info-grid{ grid-template-columns:1fr; } }
+      @media (max-width:420px){ .area-list{ grid-template-columns:1fr; } }
+
+      /* ---------- quote form ---------- */
+      .quote-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:start; }
+      form{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+      .f-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      .f-group{ margin-bottom:16px; }
+      label{ display:block; font-weight:600; font-size:.95rem; margin-bottom:7px; color:var(--ink); }
+      label .req{ color:var(--red); }
+      input[type="text"], input[type="tel"], input[type="date"], select, textarea{
+        width:100%; background:var(--bg); border:1px solid var(--line); border-radius:9px;
+        color:var(--ink); padding:11px 13px; min-height:48px;
+      }
+      textarea{ min-height:110px; resize:vertical; }
+      input::placeholder, textarea::placeholder{ color:var(--faint); }
+      .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+      .chip{
+        border:1px solid var(--line); background:var(--bg); color:var(--muted); border-radius:999px;
+        padding:9px 15px; cursor:pointer; font-weight:600; font-size:.92rem; min-height:44px;
+      }
+      .chip[aria-pressed="true"]{ background:var(--red); border-color:var(--red); color:#fff; }
+      .form-msg{ display:none; border-radius:10px; padding:14px 16px; margin-top:16px; font-size:.97rem; }
+      .form-msg.err{ display:block; background:rgba(224,35,28,.14); border:1px solid var(--red); color:#ffd9d7; }
+      .summary-box{
+        display:none; margin-top:18px; background:var(--bg); border:1px solid var(--line);
+        border-radius:10px; padding:16px;
+      }
+      .summary-box.show{ display:block; }
+      .summary-box h4{ margin:0 0 8px; font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.05em; font-size:1.1rem; color:#fff; }
+      .summary-box pre{ white-space:pre-wrap; font-family:inherit; margin:0 0 14px; color:var(--muted); font-size:.95rem; }
+      .quote-side h3{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; font-size:1.5rem; color:#fff; margin:0 0 12px; font-weight:600; }
+      .quote-side p{ color:var(--muted); margin:0 0 14px; }
+      .quote-side ul{ margin:0; padding-left:20px; color:var(--muted); }
+      .quote-side li{ margin-bottom:8px; }
+      .quote-side li::marker{ color:var(--red); }
+      @media (max-width:860px){ .quote-grid{ grid-template-columns:1fr; } .f-row{ grid-template-columns:1fr; } }
+
+      /* ---------- footer ---------- */
+      footer{ border-top:1px solid var(--line); background:#0a0a0b; }
+      .foot-in{ display:flex; flex-wrap:wrap; gap:14px 30px; align-items:center; justify-content:space-between; padding:26px 0 30px; }
+      .foot-in p{ margin:0; color:var(--faint); font-size:.92rem; }
+      .foot-in .fname{ font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; font-size:1.2rem; color:#fff; letter-spacing:.04em; font-weight:600; }
+      .foot-in .fname span{ color:var(--red); }
+    </style>
+  </head>
+  <body>
+
+    <!-- ======= TOP BAR ======= -->
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#top" aria-label="All Thangs Truck Hauling &amp; Dumpsters LLC — back to top">
+          <img class="brand-logo" src="assets/logo.jpg" alt="All Thangs Truck — Hauling &amp; Dumpsters logo" />
+          <span>
+            <span class="brand-name">All Thangs <span>Truck</span></span><br />
+            <span class="brand-sub">Hauling &amp; Dumpsters · Ohio</span>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="Page sections">
+          <a href="#offer">$100 Off</a>
+          <a href="#haul">What We Haul</a>
+          <a href="#tough">Bug Cleanouts</a>
+          <a href="#about">About</a>
+          <a href="#results">Before &amp; After</a>
+          <a href="#videos">See the Work</a>
+          <a href="https://youtube.com/@allthangstruck" target="_blank" rel="noopener">YouTube</a>
+          <a href="#hours">Hours &amp; Area</a>
+          <a class="btn small" href="#quote">Get a Quote</a>
+        </nav>
+      </div>
+      <div class="stripe thin" aria-hidden="true"></div>
+    </header>
+
+    <main id="top">
+
+      <!-- ======= HERO — $100 OFF OFFER FIRST ======= -->
+      <div class="hero">
+        <section class="offer-banner" id="offer" aria-label="Special offer: $100 off labor when you purchase a container at full price">
+          <div class="wrap offer-banner-in">
+            <div>
+              <span class="offer-eyebrow">Special Offer</span>
+              <p class="offer-amount"><span class="amount">$100 Off</span><span class="off">Labor Costs</span></p>
+              <p class="offer-condition">Get $100 off our labor cost when you purchase a container at full price. We bring the right container for your job — and we&rsquo;ll fill it for you, too.</p>
+            </div>
+            <div class="offer-action">
+              <p class="call-label">Call now to claim<br />your $100 off</p>
+              <a class="offer-phone" href="tel:+19374502664" aria-label="Call All Thangs Truck at 937-450-2664 to claim $100 off labor">937-450-2664</a>
+              <p class="offer-note">Mention this offer when you call. Purchase a container at full price and save $100 on labor.</p>
+            </div>
+          </div>
+        </section>
+        <div class="stripe" aria-hidden="true"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badges">
+              <p class="open-pill"><span class="dot" id="openDot" aria-hidden="true"></span><span id="openText">Checking hours…</span></p>
+              <p class="badge-licensed">Licensed &amp; Insured</p>
+            </div>
+            <h1>You point.<br />We haul.<br /><span class="r">It&rsquo;s gone.</span></h1>
+            <p class="hero-sub">All Thangs Truck Hauling &amp; Dumpsters LLC is a <strong>junk removal and hauling</strong> service for homes and businesses. Old furniture, busted appliances, yard debris, full cleanouts — if it&rsquo;s junk and it fits in the truck, it&rsquo;s out of your way.</p>
+            <div class="hero-ctas">
+              <a class="btn" href="tel:+19374502664">Call 937-450-2664</a>
+              <a class="btn ghost" href="#quote">Request a Quote</a>
+            </div>
+            <div class="hero-facts">
+              <div><b>Mon–Fri</b>6:00 AM – 6:00 PM</div>
+              <div><b>Saturday</b>9:00 AM – 5:00 PM</div>
+              <div><b>4 Cities</b>Dayton · Springfield · Columbus · Cincinnati</div>
+            </div>
+          </div>
+          <div class="hero-photo hero-logo">
+            <img src="assets/logo.jpg" alt="All Thangs Truck — Hauling &amp; Dumpsters logo, showing www.allthangstruck.com and phone 937-450-2664" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= CITY TICKER ======= -->
+      <div class="ticker" aria-label="Service areas: Dayton, Springfield, Columbus, Cincinnati, and surrounding areas">
+        <div class="ticker-in" aria-hidden="true">
+          <span>Dayton</span><span>✦</span><span>Springfield</span><span>✦</span><span>Columbus</span><span>✦</span><span>Cincinnati</span><span>✦</span><span>&amp; Surrounding Areas</span><span>✦</span>
+          <span>Dayton</span><span>✦</span><span>Springfield</span><span>✦</span><span>Columbus</span><span>✦</span><span>Cincinnati</span><span>✦</span><span>&amp; Surrounding Areas</span><span>✦</span>
+        </div>
+      </div>
+
+      <!-- ======= TOUGH JOBS — BUG-INFESTED CLEANOUTS ======= -->
+      <section id="tough">
+        <div class="wrap">
+          <div class="tough">
+            <div>
+              <span class="sec-tag">Tough Jobs Welcome</span>
+              <h2>Bugs don&rsquo;t scare us off.<br /><span class="r">We still do the cleanout.</span></h2>
+              <p>A lot of hauling companies will walk away from a property once they find out it&rsquo;s infested with bugs — roaches, bed bugs, fleas, you name it. <strong>All Thangs Truck isn&rsquo;t one of them.</strong></p>
+              <p>If a house, rental, or apartment has a bug problem on top of the mess, we&rsquo;ll still come in, clear it out, and haul everything away. Landlords, property managers, and homeowners: don&rsquo;t let an infestation leave you stuck with a property nobody will touch. Call us — we&rsquo;ll handle it.</p>
+            </div>
+            <div class="tough-side">
+              <h3>Infested property? We take it on:</h3>
+              <ul>
+                <li>Homes &amp; apartments with roach or bed bug problems</li>
+                <li>Rentals and evictions other companies refuse</li>
+                <li>Full-property cleanouts, bugs and all</li>
+              </ul>
+              <a class="btn" href="tel:+19374502664" style="width:100%;">Call 937-450-2664</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= WHAT WE HAUL ======= -->
+      <section id="haul">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-tag">Junk Removal</span>
+            <h2>What we haul</h2>
+            <p>One couch or a whole house cleanout — residential and commercial jobs, big and small. Don&rsquo;t see your junk on the list? Ask. If it&rsquo;s non-hazardous and we can lift it, we can haul it.</p>
+          </div>
+          <div class="haul-grid">
+            <article class="haul-card">
+              <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M5 20v-2M19 20v-2"/></svg></div>
+              <h3>Furniture &amp; Mattresses</h3>
+              <p>Couches, sectionals, beds, dressers, tables, desks — the heavy stuff you can&rsquo;t move alone and the curb won&rsquo;t take.</p>
+            </article>
+            <article class="haul-card">
+              <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M5 10h14"/><circle cx="12" cy="16" r="3.2"/><path d="M8.5 5.5h.01M12 5.5h.01"/></svg></div>
+              <h3>Appliances</h3>
+              <p>Fridges, washers, dryers, stoves, freezers, and water heaters. We disconnect nothing fancy — we lift, load, and haul.</p>
+            </article>
+            <article class="haul-card">
+              <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5 2.5-5.5 6-5.5 0 3.5-2.5 5.5-6 5.5z"/><path d="M12 10C12 6.9 9.8 5 6.5 5c0 3.1 2.2 5 5.5 5z"/></svg></div>
+              <h3>Yard Debris</h3>
+              <p>Branches, brush, fencing, sheds, swing sets, and storm cleanup piles — loaded and gone so the yard is yours again.</p>
+            </article>
+            <article class="haul-card">
+              <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/><path d="M2 21h20"/></svg></div>
+              <h3>Garage, Basement &amp; Attic Cleanouts</h3>
+              <p>Years of accumulation cleared in one trip. Point at what goes and we&rsquo;ll dig it out, load it up, and sweep the space behind us.</p>
+            </article>
+            <article class="haul-card">
+              <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21v-8l5-4v12"/><path d="M11 21V9l7 4v8"/><path d="M8.5 12h.01M8.5 15h.01M14.5 15h.01M14.5 18h.01"/></svg></div>
+              <h3>Construction &amp; Renovation Debris</h3>
+              <p>Drywall, lumber, flooring, tile, and remodel tear-out. Keep your crew working — we&rsquo;ll keep the site clear.</p>
+            </article>
+            <article class="haul-card">
+              <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/><path d="M2.5 20h19"/></svg></div>
+              <h3>Estate, Move-Out &amp; Eviction Cleanouts</h3>
+              <p>Full-property cleanouts handled start to finish — houses, rentals, and apartments emptied and ready for what&rsquo;s next.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= HOW IT WORKS ======= -->
+      <section class="alt">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-tag">No Hassle</span>
+            <h2>How it works</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <h3>Tell us what you&rsquo;ve got</h3>
+              <p>Fill out the quote form below with what needs to go and where you are. The more detail, the faster the quote.</p>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <h3>Get your price</h3>
+              <p>We&rsquo;ll go over the job with you and give you a price before any work starts — no surprises after the truck is loaded.</p>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <h3>We haul it away</h3>
+              <p>We show up in our hours window, do the lifting, load the truck, and your junk is gone the same visit.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= ABOUT / BIO ======= -->
+      <section id="about">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-tag">About Us</span>
+            <h2>Meet All Thangs Truck</h2>
+          </div>
+          <div class="bio-grid">
+            <figure class="bio-photo" style="margin:0;">
+              <img class="owner-photo" src="assets/owner.jpg" alt="Lorrenzo Anderson, Owner/Operator of All Thangs Truck Hauling &amp; Dumpsters LLC, wearing a red company shirt showing the phone number 937-450-2664 and the words Licensed &amp; Insured" />
+              <figcaption>Lorrenzo Anderson, Owner/Operator of All Thangs Truck Hauling &amp; Dumpsters LLC — call direct at <a href="tel:+19374502664">937-450-2664</a>. Licensed &amp; Insured.</figcaption>
+            </figure>
+            <div class="bio-copy">
+              <p><strong>All Thangs Truck Hauling &amp; Dumpsters LLC is a junk removal and hauling service working across southwest and central Ohio</strong> — Dayton, Springfield, Columbus, and Cincinnati, plus the communities in between. The name says it plain: if it&rsquo;s junk, it goes on the truck.</p>
+              <p>The work is straightforward and that&rsquo;s the point. You&rsquo;ve got stuff that needs to disappear — a garage you can&rsquo;t park in, a rental that needs emptied, debris from a remodel, a yard full of storm damage. We bring the truck, the crew, and the muscle, Monday through Saturday, and we leave you with the space back.</p>
+              <div class="owner-bio">
+                <span class="owner-label">Meet the Owner</span>
+                <h3>Lorrenzo Anderson</h3>
+                <p class="owner-title">Owner/Operator, All Thangs Truck Hauling &amp; Dumpsters, LLC</p>
+                <p>My name is <strong>Lorrenzo Anderson</strong>, and I&rsquo;m the Owner/Operator of All Thangs Truck Hauling &amp; Dumpsters, LLC. When you hire us, you&rsquo;re getting more than a container dropped off — you&rsquo;re getting a crew that sees the job through from start to finish.</p>
+                <p>We start by making sure you have <strong>the right container for the job you have</strong>. Then we fill it for you: our team handles the lifting, loading, and hauling, so <strong>we do the work and you don&rsquo;t have to</strong>. You point out what needs to go, and we take care of the rest.</p>
+                <p>And we don&rsquo;t stop at what&rsquo;s expected. On every job, we go <strong>above and beyond</strong> to make sure we do what you called us to do — and more. That&rsquo;s the standard I run this business on, every single time.</p>
+                <p class="signature">Lorrenzo Anderson<span>Owner/Operator — All Thangs Truck Hauling &amp; Dumpsters, LLC</span></p>
+              </div>
+              <div class="bio-points">
+                <div><b>Based in Ohio</b><span>Working Dayton, Springfield, Columbus &amp; Cincinnati</span></div>
+                <div><b>6 Days a Week</b><span>Early starts — trucks roll at 6 AM on weekdays</span></div>
+                <div><b>Homes &amp; Businesses</b><span>Single items to full-property cleanouts</span></div>
+                <div><b>You Point, We Lift</b><span>No dragging anything to the curb yourself</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= BEFORE & AFTER ======= -->
+      <section class="alt" id="results">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-tag">Real Job</span>
+            <h2>Before &amp; after</h2>
+            <p>A dumpster area buried under overflowing trash and debris — and the same spot after All Thangs Truck cleaned it out. Dumpster closed, ground clear.</p>
+          </div>
+          <div class="ba-grid">
+            <figure>
+              <img src="assets/before-cleanout.jpg" alt="Before: a dumpster overflowing with trash bags, boxes, and debris scattered across the ground, with a discarded shelf unit beside the fence" />
+              <span class="photo-tag">Before</span>
+              <figcaption>Before<span>Overflowing dumpster — trash and debris everywhere.</span></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/after-cleanout.jpg" alt="After: the same dumpster area cleaned up — dumpster closed, ground clear, and carts lined up neatly beside it" />
+              <span class="photo-tag tag-after">After</span>
+              <figcaption>After<span>The same spot — hauled out, closed up, and clear.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= SEE THE WORK — VIDEOS ======= -->
+      <section id="videos" style="border-bottom:1px solid var(--line);">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-tag">Real Job Videos</span>
+            <h2>See the work</h2>
+            <p>Filmed on real All Thangs Truck jobs — no stock footage. Press play and watch the mess disappear.</p>
+          </div>
+          <div class="video-grid">
+            <figure class="video-card">
+              <video controls preload="none" playsinline poster="assets/cleanout-video-2-poster.jpg" aria-label="Before-and-after cleanout video: porch, rooms, kitchen, deck, and shed snapping from messy to cleaned">
+                <source src="assets/cleanout-video-2.mp4" type="video/mp4" />
+                Your browser can&rsquo;t play this video — call <a href="tel:+19374502664">937-450-2664</a> and we&rsquo;ll show you the work in person.
+              </video>
+              <span class="photo-tag tag-after">Real Job Video</span>
+              <figcaption>House Cleanout — Before &amp; After<span>Porch, rooms, kitchen, deck, and shed — each shot snaps from messy to cleaned out.</span></figcaption>
+            </figure>
+            <figure class="video-card">
+              <video controls preload="none" playsinline poster="assets/cleanout-video-1-poster.jpg" aria-label="Job video: the crew breaking up old concrete with a jackhammer and hauling away the debris">
+                <source src="assets/cleanout-video-1.mp4" type="video/mp4" />
+                Your browser can&rsquo;t play this video — call <a href="tel:+19374502664">937-450-2664</a> and we&rsquo;ll show you the work in person.
+              </video>
+              <span class="photo-tag tag-after">Real Job Video</span>
+              <figcaption>On the Job — Concrete Break-Out<span>The crew breaking up old concrete and clearing the debris out.</span></figcaption>
+            </figure>
+          </div>
+          <div class="yt-banner">
+            <div class="yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></div>
+            <div class="yt-copy">
+              <h3>Watch more on YouTube</h3>
+              <p>Follow <strong>@allthangstruck</strong> for more cleanouts, hauls, and before-and-afters from real jobs across Ohio.</p>
+            </div>
+            <a class="btn yt-btn" href="https://youtube.com/@allthangstruck" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg>Watch on YouTube</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= HOURS & SERVICE AREA ======= -->
+      <section id="hours">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-tag">Find Us Working</span>
+            <h2>Hours &amp; service area</h2>
+          </div>
+          <div class="info-grid">
+            <div class="info-card">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Business Hours</h3>
+              <table class="hours-table">
+                <tbody>
+                  <tr data-days="1,2,3,4,5"><td>Monday – Friday</td><td>6:00 AM – 6:00 PM</td></tr>
+                  <tr data-days="6"><td>Saturday</td><td>9:00 AM – 5:00 PM</td></tr>
+                  <tr data-days="0"><td>Sunday</td><td>Closed</td></tr>
+                </tbody>
+              </table>
+              <p class="area-note" style="margin-top:16px;" id="hoursNote">Early weekday starts mean most jobs can be handled before your workday even begins.</p>
+            </div>
+            <div class="info-card">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7.5-6-7.5-11.5a7.5 7.5 0 0 1 15 0C19.5 15.5 12 21.5 12 21.5z"/><circle cx="12" cy="10" r="2.8"/></svg>Service Area</h3>
+              <ul class="area-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21.5s-7.5-6-7.5-11.5a7.5 7.5 0 0 1 15 0C19.5 15.5 12 21.5 12 21.5z"/></svg>Dayton</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21.5s-7.5-6-7.5-11.5a7.5 7.5 0 0 1 15 0C19.5 15.5 12 21.5 12 21.5z"/></svg>Springfield</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21.5s-7.5-6-7.5-11.5a7.5 7.5 0 0 1 15 0C19.5 15.5 12 21.5 12 21.5z"/></svg>Columbus</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21.5s-7.5-6-7.5-11.5a7.5 7.5 0 0 1 15 0C19.5 15.5 12 21.5 12 21.5z"/></svg>Cincinnati</li>
+              </ul>
+              <p class="area-note">Plus surrounding areas — if you&rsquo;re near any of these cities, ask. Chances are the truck already runs your way.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= QUOTE ======= -->
+      <section class="alt" id="quote">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-tag">Free Quote</span>
+            <h2>Request a quote</h2>
+            <p>Tell us what needs to go. Build your request here and copy it — then send it to All Thangs Truck by phone or message and they&rsquo;ll price the job.</p>
+          </div>
+          <div class="quote-grid">
+            <form id="quoteForm" novalidate>
+              <div class="f-row">
+                <div class="f-group">
+                  <label for="qName">Your name <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="qName" name="name" autocomplete="name" placeholder="First and last name" required />
+                </div>
+                <div class="f-group">
+                  <label for="qPhone">Phone <span class="req" aria-hidden="true">*</span></label>
+                  <input type="tel" id="qPhone" name="phone" autocomplete="tel" placeholder="(937) 555-0123" required />
+                </div>
+              </div>
+              <div class="f-row">
+                <div class="f-group">
+                  <label for="qCity">Pickup city <span class="req" aria-hidden="true">*</span></label>
+                  <select id="qCity" name="city" required>
+                    <option value="">Choose your area…</option>
+                    <option>Dayton</option>
+                    <option>Springfield</option>
+                    <option>Columbus</option>
+                    <option>Cincinnati</option>
+                    <option>Surrounding area</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label for="qDate">Preferred date</label>
+                  <input type="date" id="qDate" name="date" />
+                </div>
+              </div>
+              <div class="f-group">
+                <span id="chipLabel" style="display:block; font-weight:600; font-size:.95rem; margin-bottom:7px;">What are we hauling?</span>
+                <div class="chips" role="group" aria-labelledby="chipLabel">
+                  <button type="button" class="chip" aria-pressed="false">Furniture</button>
+                  <button type="button" class="chip" aria-pressed="false">Appliances</button>
+                  <button type="button" class="chip" aria-pressed="false">Yard debris</button>
+                  <button type="button" class="chip" aria-pressed="false">Construction debris</button>
+                  <button type="button" class="chip" aria-pressed="false">Garage / basement cleanout</button>
+                  <button type="button" class="chip" aria-pressed="false">Full property cleanout</button>
+                  <button type="button" class="chip" aria-pressed="false">Bug-infested cleanout</button>
+                  <button type="button" class="chip" aria-pressed="false">Other</button>
+                </div>
+              </div>
+              <div class="f-group">
+                <label for="qDetails">Tell us about the job <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="qDetails" name="details" placeholder="Example: One sectional couch and a fridge in the garage, plus about 10 bags of misc. junk. Ground floor, driveway access." required></textarea>
+              </div>
+              <button type="submit" class="btn" style="width:100%;">Build My Quote Request</button>
+              <p class="form-msg" id="formMsg" role="alert"></p>
+              <div class="summary-box" id="summaryBox">
+                <h4>Your request — ready to send</h4>
+                <pre id="summaryText"></pre>
+                <button type="button" class="btn ghost" id="copyBtn" style="width:100%;">Copy Request</button>
+                <p style="margin:12px 0 0; color:var(--faint); font-size:.9rem;" id="copyNote">Copy this and text or message it to All Thangs Truck. Photos of the junk help them quote it faster.</p>
+              </div>
+            </form>
+            <div class="quote-side">
+              <h3>Before you send it</h3>
+              <p>A good request gets a fast, accurate quote. If you can, include:</p>
+              <ul>
+                <li><strong>What it is</strong> — the big items by name (couch, fridge, hot tub, piano…).</li>
+                <li><strong>How much</strong> — a rough count, or &ldquo;half a garage,&rdquo; &ldquo;one full room.&rdquo;</li>
+                <li><strong>Where it sits</strong> — garage, basement, upstairs, backyard, curb.</li>
+                <li><strong>Access</strong> — driveway, stairs, tight hallway, gate code.</li>
+                <li><strong>Photos</strong> — a couple of phone pictures beat a long description.</li>
+              </ul>
+              <p style="margin-top:18px;">Jobs run <strong style="color:#fff;">Mon–Fri 6 AM–6 PM</strong> and <strong style="color:#fff;">Sat 9 AM–5 PM</strong> across Dayton, Springfield, Columbus, and Cincinnati.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="stripe" aria-hidden="true"></div>
+    </main>
+
+    <!-- ======= FOOTER ======= -->
+    <footer>
+      <div class="wrap foot-in">
+        <span class="fname">All Thangs <span>Truck</span></span>
+        <p>All Thangs Truck Hauling &amp; Dumpsters LLC · Dayton · Springfield · Columbus · Cincinnati &amp; surrounding areas</p>
+        <p>Mon–Fri 6 AM–6 PM · Sat 9 AM–5 PM</p>
+        <p><a href="https://www.allthangstruck.com">www.allthangstruck.com</a></p>
+        <p><a href="https://youtube.com/@allthangstruck" target="_blank" rel="noopener">YouTube — @allthangstruck</a></p>
+        <a class="btn small" href="tel:+19374502664">Call 937-450-2664</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        /* ---- Open-now status + today highlight (America/New_York) ---- */
+        var SCHEDULE = { 0: null, 1: [6, 18], 2: [6, 18], 3: [6, 18], 4: [6, 18], 5: [6, 18], 6: [9, 17] };
+        var NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        function etNow() {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hour12: false
+          }).formatToParts(new Date());
+          var map = {};
+          parts.forEach(function (p) { map[p.type] = p.value; });
+          var dayIdx = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(map.weekday);
+          var h = parseInt(map.hour, 10) % 24;
+          return { day: dayIdx, hour: h + parseInt(map.minute, 10) / 60 };
+        }
+        function fmt(h) {
+          var hr = Math.floor(h), ap = hr >= 12 ? "PM" : "AM", d = hr % 12; if (d === 0) d = 12;
+          return d + " " + ap;
+        }
+        function updateStatus() {
+          var now = etNow(), today = SCHEDULE[now.day], open = false, text = "";
+          if (today && now.hour >= today[0] && now.hour < today[1]) {
+            open = true;
+            text = "Open now · closes " + fmt(today[1]) + " today";
+          } else {
+            for (var i = 0; i < 8; i++) {
+              var d = (now.day + i) % 7, s = SCHEDULE[d];
+              if (!s) continue;
+              if (i === 0 && now.hour >= s[0]) continue;
+              text = "Closed · opens " + fmt(s[0]) + (i === 0 ? " today" : i === 1 ? " tomorrow" : " " + NAMES[d]);
+              break;
+            }
+          }
+          var dot = document.getElementById("openDot"), txt = document.getElementById("openText");
+          if (dot && txt) { dot.classList.toggle("closed", !open); txt.textContent = text; }
+          var note = document.getElementById("hoursNote");
+          if (note) note.textContent = open
+            ? "We\u2019re on the clock right now — " + text.toLowerCase() + ". Send a quote request and we\u2019ll get back to you during business hours."
+            : text + ". Send a quote request anytime and we\u2019ll get back to you during business hours.";
+          document.querySelectorAll(".hours-table tr[data-days]").forEach(function (row) {
+            var days = row.getAttribute("data-days").split(",").map(Number);
+            if (days.indexOf(now.day) !== -1) {
+              row.classList.add("today");
+              var td = row.querySelector("td");
+              if (td && !td.querySelector(".today-tag")) {
+                var tag = document.createElement("span"); tag.className = "today-tag"; tag.textContent = "Today";
+                td.appendChild(tag);
+              }
+            }
+          });
+        }
+        updateStatus();
+        setInterval(updateStatus, 60000);
+
+        /* ---- Quote form: chips + build/copy summary ---- */
+        var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+          });
+        });
+        var form = document.getElementById("quoteForm");
+        var msg = document.getElementById("formMsg");
+        var box = document.getElementById("summaryBox");
+        var summaryText = document.getElementById("summaryText");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("qName").value.trim();
+          var phone = document.getElementById("qPhone").value.trim();
+          var city = document.getElementById("qCity").value;
+          var date = document.getElementById("qDate").value;
+          var details = document.getElementById("qDetails").value.trim();
+          var picked = chips.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; })
+                            .map(function (c) { return c.textContent.trim(); });
+          if (!name || !phone || !city || !details) {
+            msg.textContent = "Please fill in your name, phone, pickup city, and a few details about the job so we can quote it.";
+            msg.className = "form-msg err";
+            box.classList.remove("show");
+            return;
+          }
+          msg.className = "form-msg"; msg.textContent = "";
+          var lines = [
+            "JUNK REMOVAL QUOTE REQUEST — All Thangs Truck",
+            "Name: " + name,
+            "Phone: " + phone,
+            "Pickup city: " + city
+          ];
+          if (date) {
+            var d = new Date(date + "T12:00:00");
+            lines.push("Preferred date: " + d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }));
+          }
+          if (picked.length) lines.push("Hauling: " + picked.join(", "));
+          lines.push("Job details: " + details);
+          summaryText.textContent = lines.join("\n");
+          box.classList.add("show");
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        document.getElementById("copyBtn").addEventListener("click", function () {
+          var note = document.getElementById("copyNote");
+          function done(ok) {
+            note.textContent = ok
+              ? "Copied — now paste it into a text or message to All Thangs Truck. Photos of the junk help them quote it faster."
+              : "Copy didn\u2019t work in this browser — long-press or select the text above to copy it manually.";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summaryText.textContent).then(function () { done(true); }, function () { done(false); });
+          } else { done(false); }
+        });
+      })();
+    </script>
+  </body>
+</html>
